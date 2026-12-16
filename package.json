@@ -36,8 +36,5 @@
   "type": "module",
   "dependencies": {
     "@sveltejs/vite-plugin-svelte": "^3.1.0"
-  },
-  "peerDependencies": {
-    "@beyonk/gdpr-cookie-consent-banner": "^16.0.1"
   }
 }

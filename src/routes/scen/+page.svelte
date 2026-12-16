@@ -165,31 +165,29 @@
     </Html>
   {:else if tab === 'aktuellt'}
     {@const events = data.page.data.current_events?.length
-      ? data.page.data.current_events.map(({ event }) =>
-          data.events.find((doc) => event.id === doc.id)
-        )
+      ? data.page.data.current_events
+          .map(({ event }) => data.events.find((doc) => event?.id === doc.id))
+          .filter(Boolean)
       : data.events}
     <ol class="rows">
-      {#each events as event, index (event?.id)}
-        {#if event}
-          <li
-            class="row u-slideUp"
-            style:--delay="{index * 150}ms"
-            style:--theme-color={event.data.theme
-              ? hexToRgb(event.data.theme)
-              : null}>
-            <Event
-              teaser
-              image={event.data.poster}
-              buttons={getButtons(event)}
-              label={[event.data.category, event.data.shortname]
-                .filter(Boolean)
-                .join(' – ')}>
-              <h1>{asText(event.data.title)}</h1>
-              <RichText content={event.data.description} />
-            </Event>
-          </li>
-        {/if}
+      {#each events as event, index (event.id)}
+        <li
+          class="row u-slideUp"
+          style:--delay="{index * 150}ms"
+          style:--theme-color={event.data.theme
+            ? hexToRgb(event.data.theme)
+            : null}>
+          <Event
+            teaser
+            image={event.data.poster}
+            buttons={getButtons(event)}
+            label={[event.data.category, event.data.shortname]
+              .filter(Boolean)
+              .join(' – ')}>
+            <h1>{asText(event.data.title)}</h1>
+            <RichText content={event.data.description} />
+          </Event>
+        </li>
       {/each}
     </ol>
   {:else}

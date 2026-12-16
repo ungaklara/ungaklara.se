@@ -6,7 +6,6 @@
   import Header from '$lib/Header.svelte'
   import Footer from '$lib/Footer.svelte'
   import Meta from '$lib/Meta.svelte'
-  import CookieBanner from '$lib/CookieBanner.svelte'
   import { YBUG_CONFIG } from '$lib/utils/constants.js'
   import TalandeWebb from '$lib/TalandeWebb.svelte'
 
@@ -46,8 +45,6 @@
       src="https://static.cdn.prismic.io/prismic.js?new=true&repo=unga-klara"></script>
   {/if}
 </svelte:head>
-
-<CookieBanner />
 
 <TalandeWebb />
 
@@ -208,84 +205,5 @@
       top: 1.3rem;
       right: 1.5rem;
     }
-  }
-
-  :global(
-      .cookie-consent-banner::part(consent--description),
-      .cookieConsent__Description
-    ) {
-    margin-top: 0;
-  }
-
-  :global(.cookieConsent__Button) {
-    display: inline-flex;
-    align-items: center;
-    padding: 0 1rem 0.2rem;
-    border: var(--border-width) solid rgb(var(--document-color));
-    position: relative;
-    font-size: 1rem;
-    color: #fff;
-    background: transparent;
-    font-weight: 600;
-    white-space: nowrap;
-    user-select: none;
-    text-align: center;
-    font-family: var(--heading-font-family);
-    letter-spacing: var(--heading-letter-spacing);
-    word-spacing: var(--heading-word-spacing);
-    border-radius: var(--border-radius);
-    height: 3rem;
-    cursor: pointer;
-  }
-
-  :global(.cookieConsent__Button[type='submit']) {
-    color: #000;
-    background: #fff;
-  }
-
-  :global(.cookieConsent__Button[type='button']) {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  :global(
-      .cookie-consent-banner::part(operations--list),
-      .cookieConsentOperations__List
-    ) {
-    border-radius: var(--border-radius);
-    margin: 1rem;
-  }
-
-  :global(.cookieConsentOperations__Item label) {
-    display: block;
-    padding-bottom: 0.35rem;
-    text-decoration: none;
-    font-size: 1.25rem !important;
-    font-family: var(--heading-font-family);
-    line-height: 1.07;
-    margin-top: 0.25rem;
-    letter-spacing: var(--heading-letter-spacing);
-    word-spacing: var(--heading-word-spacing);
-    text-wrap: balance;
-  }
-
-  :global(.cookieConsent__Button--Close) {
-    margin-top: 0.5rem;
-  }
-
-  :global(.cookieConsentOperations) {
-    align-items: center;
-    justify-content: center;
-    transition: none;
-    user-select: none;
-  }
-
-  :global(.cookieConsentWrapper) {
-    user-select: none;
-    padding: 0;
-  }
-
-  :global(.cookieConsent) {
-    padding: 20px;
   }
 </style>

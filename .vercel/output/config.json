@@ -1,0 +1,51 @@
+{
+	"version": 3,
+	"routes": [
+		{
+			"src": "/_app/immutable/.+",
+			"headers": {
+				"cache-control": "public, immutable, max-age=31536000"
+			}
+		},
+		{
+			"handle": "filesystem"
+		},
+		{
+			"src": "^/?(?:/__data.json)?$",
+			"dest": "/"
+		},
+		{
+			"src": "^/preview/?(?:/__data.json)?$",
+			"dest": "/preview"
+		},
+		{
+			"src": "^/scen/?(?:/__data.json)?$",
+			"dest": "/scen"
+		},
+		{
+			"src": "^/scen/arkiv/?(?:/__data.json)?$",
+			"dest": "/scen/arkiv"
+		},
+		{
+			"src": "^/scen/kalendarium/?(?:/__data.json)?$",
+			"dest": "/scen/kalendarium"
+		},
+		{
+			"src": "^/scen/([^/]+?)/?(?:/__data.json)?$",
+			"dest": "/scen/[slug]"
+		},
+		{
+			"src": "^/([^/]+?)/?(?:/__data.json)?$",
+			"dest": "/[slug]"
+		},
+		{
+			"src": "^/([^/]+?)/([^/]+?)/?(?:/__data.json)?$",
+			"dest": "/[slug]/[slug]"
+		},
+		{
+			"src": "/.*",
+			"dest": "/![-]/catchall"
+		}
+	],
+	"overrides": {}
+}

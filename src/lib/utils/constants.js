@@ -1,7 +1,3 @@
-export const GOOGLE_ANALYTICS_ID = 'G-9YLV4PRT5R'
-export const GOOGLE_TAG_MANAGER_ID = 'G-9YLV4PRT5R'
-export const GOOGLE_TAG = 'GT-K824C5W'
-
 export const YBUG_CONFIG = {
   id: 'vm2m2s408cha3w2f6pa5',
   primary_color: '#4affa4',
